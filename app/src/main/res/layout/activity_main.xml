@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1A1A2E"
+    android:padding="12dp">
+
+    <!-- BLUE label -->
+    <TextView
+        android:id="@+id/tvBlueLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="BLUE Player"
+        android:textColor="#42A5F5"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:gravity="center"/>
+
+    <!-- Blue piece buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginVertical="4dp">
+
+        <Button android:id="@+id/btnBlueSmall"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="4dp"
+            android:text="S\n×3" android:backgroundTint="#42A5F5"
+            android:textColor="@android:color/white"/>
+
+        <Button android:id="@+id/btnBlueMedium"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="4dp"
+            android:text="M\n×2" android:backgroundTint="#42A5F5"
+            android:textColor="@android:color/white"/>
+
+        <Button android:id="@+id/btnBlueLarge"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="4dp"
+            android:text="L\n×1" android:backgroundTint="#42A5F5"
+            android:textColor="@android:color/white"/>
+    </LinearLayout>
+
+    <!-- Status -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Red's Turn"
+        android:textColor="@android:color/white"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="6dp"/>
+
+    <!-- Board (fills remaining space, stays square via onMeasure) -->
+    <com.example.tictactoe.BoardView
+        android:id="@+id/boardView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- Red piece buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginVertical="4dp">
+
+        <Button android:id="@+id/btnRedSmall"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="4dp"
+            android:text="S\n×3" android:backgroundTint="#EF5350"
+            android:textColor="@android:color/white"/>
+
+        <Button android:id="@+id/btnRedMedium"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="4dp"
+            android:text="M\n×2" android:backgroundTint="#EF5350"
+            android:textColor="@android:color/white"/>
+
+        <Button android:id="@+id/btnRedLarge"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="4dp"
+            android:text="L\n×1" android:backgroundTint="#EF5350"
+            android:textColor="@android:color/white"/>
+    </LinearLayout>
+
+    <!-- RED label -->
+    <TextView
+        android:id="@+id/tvRedLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="RED Player"
+        android:textColor="#EF5350"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:gravity="center"/>
+
+    <Button
+        android:id="@+id/btnRestart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔄 Restart"
+        android:layout_marginTop="8dp"/>
+
+</LinearLayout>
