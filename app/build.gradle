@@ -3,17 +3,15 @@ plugins {
 }
 
 android {
-    namespace 'com.example.tictactoe'
-    compileSdk {
-        version = release(36)
-    }
+    namespace 'com.neongobblers'
+    compileSdk 36
 
     buildFeatures {
         viewBinding true
     }
 
     defaultConfig {
-        applicationId "com.example.tictactoe"
+        applicationId "com.neongobblers"
         minSdk 24
         targetSdk 36
         versionCode 1

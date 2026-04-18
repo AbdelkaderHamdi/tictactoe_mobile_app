@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="neon_background_start">#1a1040</color>
+    <color name="neon_background_end">#06030f</color>
+    <!-- with 15% opacity applied -->
+    <color name="neon_grid_line">#26a78bfa</color>
+    <color name="neon_red_bright">#ff6b6b</color>
+    <color name="neon_red_mid">#cc1a1a</color>
+    <color name="neon_red_dark">#7a0000</color>
+    <color name="neon_blue_bright">#66e0ff</color>
+    <color name="neon_blue_mid">#0099cc</color>
+    <color name="neon_blue_dark">#003c5c</color>
+    <color name="neon_purple_accent">#a78bfa</color>
+    <color name="neon_purple_dark">#7c3aed</color>
+    <color name="neon_text_primary">#e8d5ff</color>
+    <color name="neon_text_secondary">#7c6fa0</color>
+    <color name="neon_win_laser">#ffffff</color>
+    <color name="color_primary">#1a1040</color>
+    <color name="color_background">#06030f</color>
+
+    <color name="glass_bg">#1AFFFFFF</color>
+    <color name="glass_stroke">#4DFFFFFF</color>
+    <color name="bg_gradient_start">#1a1040</color>
+    <color name="bg_gradient_center">#110928</color>
+    <color name="bg_gradient_end">#06030f</color>
+    <color name="glass_active_blue">#3366e0ff</color>
+    <color name="glass_stroke_blue">#8066e0ff</color>
+    <color name="glass_active_red">#33ff6b6b</color>
+    <color name="glass_stroke_red">#80ff6b6b</color>
+    <color name="neon_blue">#66e0ff</color>
+    <color name="neon_red">#ff6b6b</color>
+    <color name="white">#ffffff</color>
 </resources>

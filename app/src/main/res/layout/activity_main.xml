@@ -3,109 +3,162 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#1A1A2E"
-    android:padding="12dp">
+    android:background="@drawable/bg_gradient"
+    android:clipChildren="false">
 
-    <!-- BLUE label -->
-    <TextView
-        android:id="@+id/tvBlueLabel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="BLUE Player"
-        android:textColor="#42A5F5"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:gravity="center"/>
-
-    <!-- Blue piece buttons -->
+    <!-- BLUE PLAYER AREA (Rotated 180 for tabletop feel) -->
     <LinearLayout
+        android:id="@+id/llBluePlayer"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:background="@drawable/bg_player_card"
+        android:layout_margin="16dp"
+        android:padding="16dp"
         android:gravity="center"
-        android:layout_marginVertical="4dp">
+        android:rotation="180">
 
-        <Button android:id="@+id/btnBlueSmall"
-            android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:layout_marginHorizontal="4dp"
-            android:text="S\n×3" android:backgroundTint="#42A5F5"
-            android:textColor="@android:color/white"/>
+        <TextView
+            android:id="@+id/tvBlueLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BLUE PLAYER"
+            android:textColor="@color/neon_blue"
+            android:textSize="18sp"
+            android:letterSpacing="0.1"
+            android:textStyle="bold"
+            android:shadowColor="#00E5FF"
+            android:shadowDx="0" android:shadowDy="0" android:shadowRadius="10"/>
 
-        <Button android:id="@+id/btnBlueMedium"
-            android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:layout_marginHorizontal="4dp"
-            android:text="M\n×2" android:backgroundTint="#42A5F5"
-            android:textColor="@android:color/white"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="12dp">
 
-        <Button android:id="@+id/btnBlueLarge"
-            android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:layout_marginHorizontal="4dp"
-            android:text="L\n×1" android:backgroundTint="#42A5F5"
-            android:textColor="@android:color/white"/>
+            <Button android:id="@+id/btnBlueSmall"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginHorizontal="6dp"
+                android:background="@drawable/bg_button"
+                android:text="S\n×3" android:textColor="@android:color/white"
+                android:textSize="14sp" android:textStyle="bold" />
+
+            <Button android:id="@+id/btnBlueMedium"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginHorizontal="6dp"
+                android:background="@drawable/bg_button"
+                android:text="M\n×2" android:textColor="@android:color/white"
+                android:textSize="14sp" android:textStyle="bold" />
+
+            <Button android:id="@+id/btnBlueLarge"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginHorizontal="6dp"
+                android:background="@drawable/bg_button"
+                android:text="L\n×1" android:textColor="@android:color/white"
+                android:textSize="14sp" android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 
-    <!-- Status -->
-    <TextView
-        android:id="@+id/tvStatus"
+    <FrameLayout 
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Red's Turn"
-        android:textColor="@android:color/white"
-        android:textSize="17sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:padding="6dp"/>
+        android:clipChildren="false"
+        android:gravity="center">
 
-    <!-- Board (fills remaining space, stays square via onMeasure) -->
-    <com.example.tictactoe.BoardView
+        <!-- Status -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Red's Turn"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_gravity="top"
+            android:layout_marginBottom="16dp"/>
+    </FrameLayout>
+        
+    <!-- BOARD -->
+    <com.neongobblers.game.BoardView
         android:id="@+id/boardView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_marginHorizontal="24dp"
+        android:layout_weight="2"/>
 
-    <!-- Red piece buttons -->
+    <!-- RED PLAYER AREA -->
     <LinearLayout
+        android:id="@+id/llRedPlayer"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:layout_marginVertical="4dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:background="@drawable/bg_player_card"
+        android:layout_margin="16dp"
+        android:padding="16dp"
+        android:gravity="center">
 
-        <Button android:id="@+id/btnRedSmall"
-            android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:layout_marginHorizontal="4dp"
-            android:text="S\n×3" android:backgroundTint="#EF5350"
-            android:textColor="@android:color/white"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="12dp">
 
-        <Button android:id="@+id/btnRedMedium"
-            android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:layout_marginHorizontal="4dp"
-            android:text="M\n×2" android:backgroundTint="#EF5350"
-            android:textColor="@android:color/white"/>
+            <Button android:id="@+id/btnRedSmall"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginHorizontal="6dp"
+                android:background="@drawable/bg_button"
+                android:text="S\n×3" android:textColor="@android:color/white"
+                android:textSize="14sp" android:textStyle="bold" />
 
-        <Button android:id="@+id/btnRedLarge"
-            android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:layout_marginHorizontal="4dp"
-            android:text="L\n×1" android:backgroundTint="#EF5350"
-            android:textColor="@android:color/white"/>
+            <Button android:id="@+id/btnRedMedium"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginHorizontal="6dp"
+                android:background="@drawable/bg_button"
+                android:text="M\n×2" android:textColor="@android:color/white"
+                android:textSize="14sp" android:textStyle="bold" />
+
+            <Button android:id="@+id/btnRedLarge"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginHorizontal="6dp"
+                android:background="@drawable/bg_button"
+                android:text="L\n×1" android:textColor="@android:color/white"
+                android:textSize="14sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvRedLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RED PLAYER"
+            android:textColor="@color/neon_red"
+            android:textSize="18sp"
+            android:letterSpacing="0.1"
+            android:textStyle="bold"
+            android:shadowColor="#FF003C"
+            android:shadowDx="0" android:shadowDy="0" android:shadowRadius="10"/>
+
     </LinearLayout>
 
-    <!-- RED label -->
-    <TextView
-        android:id="@+id/tvRedLabel"
+    <FrameLayout 
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="RED Player"
-        android:textColor="#EF5350"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:gravity="center"/>
-
-    <Button
-        android:id="@+id/btnRestart"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="🔄 Restart"
-        android:layout_marginTop="8dp"/>
+        android:paddingHorizontal="32dp"
+        android:paddingBottom="16dp">
+        <Button
+            android:id="@+id/btnRestart"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="START NEW GAME"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:background="@drawable/bg_button"
+            android:backgroundTint="#20FFFFFF"/>
+    </FrameLayout>
 
 </LinearLayout>

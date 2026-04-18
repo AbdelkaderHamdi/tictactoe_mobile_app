@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ── Base app theme ──────────────────────────────────────────────── -->
+    <style name="Theme.NeonGobblers" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="android:windowBackground">@color/color_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/color_background</item>
+        <!-- Nav bar tinted to match deep-space background -->
+        <item name="android:navigationBarColor">@color/neon_background_end</item>
+        <!-- Hide the action bar globally -->
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <!-- ── Fullscreen variant used by game / tutorial activities ──────── -->
+    <!--
+         Apply this to GameActivity and HowToPlayActivity in the manifest
+         (android:theme="@style/Theme.NeonGobblers.Fullscreen") if you want
+         the status bar hidden completely. The base theme is already sufficient
+         for a near-fullscreen look with a black status bar.
+    -->
+    <style name="Theme.NeonGobblers.Fullscreen" parent="Theme.NeonGobblers">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!-- ── "Quit Game?" alert dialog ──────────────────────────────────── -->
+    <style name="NeonDialog" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="android:background">@color/neon_background_start</item>
+        <item name="android:textColorPrimary">@color/neon_text_primary</item>
+        <item name="colorAccent">@color/neon_purple_accent</item>
+    </style>
+
+</resources>
