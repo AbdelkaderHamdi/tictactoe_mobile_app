@@ -1,3 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">tictactoe</string>
+    <string name="app_name">Neon Gobblers</string>
+    <string name="mode_vs_computer">vs Computer</string>
+    <string name="mode_1v1">Local 1v1</string>
+    <string name="mode_quick">Quick Match</string>
+    <string name="mode_tutorial">How to Play</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="player_red">Red</string>
+    <string name="player_blue">Blue</string>
+    <string name="win_message">%s Wins!</string>
+    <string name="draw_message">Draw!</string>
+    <string name="btn_play_again">Play Again</string>
+    <string name="btn_menu">Main Menu</string>
+    <string name="tagline">CAPTURE · DOMINATE · WIN</string>
 </resources>

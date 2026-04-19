@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -10,16 +12,44 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Tictactoe">
+        android:theme="@style/Theme.NeonGobblers">
+
+        <!-- ── Welcome / Launcher ─────────────────────────────────────────── -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true">
+            android:name="com.neongobblers.WelcomeActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- ── Game board ──────────────────────────────────────────────────── -->
+        <!--
+             configChanges: handle orientation/screen-size ourselves so the
+             Activity is NOT recreated on rotation — instead onConfigurationChanged
+             fires and we keep the live GameEngine instance.
+        -->
+        <activity
+            android:name="com.neongobblers.GameActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- ── Tutorial ────────────────────────────────────────────────────── -->
+        <activity
+            android:name="com.neongobblers.HowToPlayActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- ── Legacy stub (kept so old references don't crash) ───────────── -->
+        <activity
+            android:name="com.neongobblers.MainActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+
     </application>
 
 </manifest>
